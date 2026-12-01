@@ -16,6 +16,7 @@ import {
     WIND,
 } from "@/lib/labels";
 import Flori from "@/components/flori/Flori";
+import ProjectPlants from "@/components/plants/ProjectPlants";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -138,8 +139,9 @@ export default function ProgettoPage() {
             </Card>
 
             <Card>
-                <CardContent className="flex flex-col items-center gap-3 text-center">
+                <CardContent className="flex flex-col gap-3">
                     <h2 className="text-lg">Le piante di questo spazio</h2>
+                    <ProjectPlants projectId={id} />
                     <Button asChild>
                         <Link href={`/progetti/${id}/piante`}>Cerca piante</Link>
                     </Button>

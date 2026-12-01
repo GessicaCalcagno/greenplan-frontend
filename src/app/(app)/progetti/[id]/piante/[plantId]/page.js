@@ -14,6 +14,7 @@ import {
   archetypeLabel,
 } from "@/lib/plants";
 import Flori from "@/components/flori/Flori";
+import AddToProject from "@/components/plants/AddToProject";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -158,6 +159,8 @@ export default function SchedaPiantaPage() {
           )}
         </CardContent>
       </Card>
+
+      <AddToProject projectId={id} plantId={plantId} />
 
       <Section title="Luce e clima">
         <>
