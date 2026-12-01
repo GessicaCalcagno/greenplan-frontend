@@ -138,15 +138,15 @@ export default function ProgettoPage() {
             </Card>
 
             <Card>
-                <CardContent className="flex flex-col items-center gap-2 text-center">
+                <CardContent className="flex flex-col items-center gap-3 text-center">
                     <h2 className="text-lg">Le piante di questo spazio</h2>
-                    <p className="text-muted-foreground">
-                        Presto qui potrai cercare le piante compatibili e aggiungerle.
-                    </p>
+                    <Button asChild>
+                        <Link href={`/progetti/${id}/piante`}>Cerca piante</Link>
+                    </Button>
                 </CardContent>
             </Card>
 
-            <Button asChild>
+            <Button asChild variant="outline">
                 <Link href={`/progetti/${id}/modifica`}>Modifica progetto</Link>
             </Button>
 
@@ -157,7 +157,6 @@ export default function ProgettoPage() {
             >
                 Elimina progetto
             </Button>
-
 
             <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
                 <DialogContent>
@@ -179,7 +178,6 @@ export default function ProgettoPage() {
                         <Button onClick={remove} disabled={deleting}>
                             {deleting ? "Elimino..." : "Sì, elimina"}
                         </Button>
-
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
