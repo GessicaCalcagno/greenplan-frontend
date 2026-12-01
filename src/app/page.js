@@ -1,35 +1,24 @@
-"use client";
+import Flori from "@/components/flori/Flori";
 
-import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+const MOODS = [
+  { mood: "happy", testo: "Tutto bene, che bella giornata!" },
+  { mood: "thirsty", testo: "Ho sete! Tocca la terra prima di annaffiare." },
+  { mood: "ignored", testo: "Ehi, mi stai ignorando?" },
+];
 
 export default function Home() {
-  const [stato, setStato] = useState("Controllo in corso...");
-  const [errore, setErrore] = useState(false);
-
-  useEffect(() => {
-    api("/health", { auth: false })
-      .then((data) => setStato(JSON.stringify(data)))
-      .catch((e) => {
-        setErrore(true);
-        setStato(e.message);
-      });
-  }, []);
-
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-4">
-      <h1 className="text-3xl font-semibold">GreenPlan</h1>
-      <Card>
-        <CardHeader>
-          <CardTitle>Connessione al backend</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className={errore ? "font-bold text-destructive" : "font-bold text-primary"}>
-            {stato}
-          </p>
-        </CardContent>
-      </Card>
+      <h1 className="text-3xl font-semibold">Florì</h1>
+      {MOODS.map(({ mood, testo }) => (
+        <div
+          key={mood}
+          className="flex items-center gap-3 rounded-2xl bg-flori-soft p-3"
+        >
+          <Flori mood={mood} size={64} />
+          <p className="font-bold text-flori-ink">{testo}</p>
+        </div>
+      ))}
     </main>
   );
 }
