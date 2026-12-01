@@ -18,7 +18,7 @@ export default function Home() {
       </div>
       {!loading && !user && (
         <Button onClick={() => login("gessy@example.com", "password1234")}>
-          Entra con l'utente di prova
+          Entra con l`utente di prova
         </Button>
       )}
       {user && <Button onClick={logout}>Esci</Button>}
