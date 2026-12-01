@@ -1,7 +1,15 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { api, clearToken, getToken, setToken } from "@/lib/api";
+import { toast } from "sonner";
 
 const AuthContext = createContext(null);
 
@@ -34,9 +42,13 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    const onUnauthorized = () => setUser(null);
+    const onUnauthorized = () => {
+      setUser(null);
+      toast("La sessione è scaduta, accedi di nuovo");
+    };
     window.addEventListener("greenplan:unauthorized", onUnauthorized);
-    return () => window.removeEventListener("greenplan:unauthorized", onUnauthorized);
+    return () =>
+      window.removeEventListener("greenplan:unauthorized", onUnauthorized);
   }, []);
 
   const login = useCallback(async (email, password) => {
@@ -60,7 +72,7 @@ export function AuthProvider({ children }) {
       });
       return login(email, password);
     },
-    [login]
+    [login],
   );
 
   const logout = useCallback(() => {
@@ -70,7 +82,7 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(
     () => ({ user, loading, login, register, logout, setUser }),
-    [user, loading, login, register, logout]
+    [user, loading, login, register, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
