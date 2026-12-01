@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import {
@@ -14,10 +14,19 @@ import {
 import Flori from "@/components/flori/Flori";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 
 export default function EsemplarePage() {
   const { id, ppId } = useParams();
+  const router = useRouter();
   const [item, setItem] = useState(null);
   const [events, setEvents] = useState([]);
   const [reminder, setReminder] = useState(null);
@@ -32,6 +41,9 @@ export default function EsemplarePage() {
 
   const [activity, setActivity] = useState("fertilizing");
   const [note, setNote] = useState("");
+
+  const [nick, setNick] = useState("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -48,6 +60,7 @@ export default function EsemplarePage() {
           return;
         }
         setItem(found);
+        setNick(found.nickname ?? "");
         setEvents(evs);
         setReminder(rems.find((r) => r.activity_type === "watering") ?? null);
       })
@@ -138,6 +151,51 @@ export default function EsemplarePage() {
     }
   }
 
+  async function saveNickname() {
+    setBusy(true);
+    try {
+      await api(`/projects/${id}/plants/${ppId}`, {
+        method: "PATCH",
+        body: { nickname: nick.trim() || null },
+      });
+      toast("Nome salvato");
+      reload();
+    } catch (err) {
+      toast(err.message || "Non sono riuscita a salvarlo, riprova");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function markOwned() {
+    setBusy(true);
+    try {
+      await api(`/projects/${id}/plants/${ppId}`, {
+        method: "PATCH",
+        body: { status: "owned" },
+      });
+      toast("Ora è tra le tue piante!");
+      reload();
+    } catch (err) {
+      toast(err.message || "Qualcosa è andato storto, riprova");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removePlant() {
+    setBusy(true);
+    try {
+      await api(`/projects/${id}/plants/${ppId}`, { method: "DELETE" });
+      toast("Pianta rimossa dal progetto");
+      router.replace(`/progetti/${id}`);
+    } catch (err) {
+      toast(err.message || "Non sono riuscita a rimuoverla, riprova");
+      setBusy(false);
+      setConfirmOpen(false);
+    }
+  }
+
   if (notFound) {
     return (
       <div className="flex flex-col items-center gap-4 py-10 text-center">
@@ -165,6 +223,7 @@ export default function EsemplarePage() {
   const plant = item.plant;
   const owned = item.status === "owned";
   const guide = plant.care_data?.watering_guide;
+  const displayName = item.nickname || plant.common_name;
 
   return (
     <div className="flex flex-col gap-4 py-6">
@@ -178,7 +237,7 @@ export default function EsemplarePage() {
       <div className="flex items-center gap-3">
         <Flori size={64} />
         <div className="text-left">
-          <h1 className="text-2xl">{item.nickname || plant.common_name}</h1>
+          <h1 className="text-2xl">{displayName}</h1>
           <p className="text-sm text-muted-foreground">
             {item.nickname ? `${plant.common_name} · ` : ""}
             <span className="italic">{plant.scientific_name}</span>
@@ -194,9 +253,14 @@ export default function EsemplarePage() {
 
       {!owned && (
         <Card>
-          <CardContent className="text-center text-muted-foreground">
-            Questa pianta è nella lista dei desideri: il diario e i promemoria
-            sono per le piante che hai già.
+          <CardContent className="flex flex-col gap-3 text-center">
+            <p className="text-muted-foreground">
+              Questa pianta è nella lista dei desideri: il diario e i promemoria
+              sono per le piante che hai già.
+            </p>
+            <Button onClick={markOwned} disabled={busy}>
+              Ora ce l`ho!
+            </Button>
           </CardContent>
         </Card>
       )}
@@ -350,6 +414,53 @@ export default function EsemplarePage() {
           </Card>
         </>
       )}
+
+      <Card>
+        <CardContent className="flex flex-col gap-3 text-left">
+          <h2 className="text-lg">Nome proprio</h2>
+          <Input
+            placeholder="Es. Pippo"
+            maxLength={60}
+            value={nick}
+            onChange={(e) => setNick(e.target.value)}
+          />
+          <Button variant="outline" onClick={saveNickname} disabled={busy}>
+            Salva nome
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Button
+        variant="outline"
+        onClick={() => setConfirmOpen(true)}
+        disabled={busy}
+      >
+        Rimuovi dal progetto
+      </Button>
+
+      <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Rimuovere «{displayName}»?</DialogTitle>
+            <DialogDescription>
+              Verranno eliminati anche il diario e i promemoria di questa
+              pianta. Non si può tornare indietro.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="ghost"
+              onClick={() => setConfirmOpen(false)}
+              disabled={busy}
+            >
+              Annulla
+            </Button>
+            <Button onClick={removePlant} disabled={busy}>
+              {busy ? "Rimuovo..." : "Sì, rimuovi"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

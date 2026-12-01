@@ -4,19 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { COMPAT } from "@/lib/plants";
+import FloriBuddy from "@/components/flori/FloriBuddy";
 
 function PlantRow({ item, projectId }) {
   const plant = item.plant;
   const compat = COMPAT[plant.compatibility?.level];
   const warning = (plant.compatibility?.warnings ?? [])[0];
-  const href =
-    item.status === "owned"
-      ? `/progetti/${projectId}/esemplari/${item.id}`
-      : `/progetti/${projectId}/piante/${item.plant_id}`;
 
   return (
     <Link
-      href={href}
+      href={`/progetti/${projectId}/esemplari/${item.id}`}
       className="block rounded-2xl border-2 border-border bg-card px-4 py-3 text-left transition-colors hover:bg-muted"
     >
       <p className="font-semibold">{item.nickname || plant.common_name}</p>
@@ -93,6 +90,7 @@ export default function ProjectPlants({ projectId }) {
 
   return (
     <div className="flex flex-col gap-4">
+      <FloriBuddy projectId={projectId} />
       <Group
         title="Le mie piante"
         items={items.filter((i) => i.status === "owned")}
