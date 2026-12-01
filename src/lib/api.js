@@ -1,0 +1,66 @@
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const TOKEN_KEY = "greenplan_token";
+
+export function getToken() {
+  try {
+    return window.localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setToken(token) {
+  try {
+    window.localStorage.setItem(TOKEN_KEY, token);
+  } catch {}
+}
+
+export function clearToken() {
+  try {
+    window.localStorage.removeItem(TOKEN_KEY);
+  } catch {}
+}
+
+export class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export async function api(path, { method = "GET", body, auth = true } = {}) {
+  const headers = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (auth) {
+    const token = getToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+  }
+
+  let res;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiError(0, "Non riesco a contattare il server. È acceso?");
+  }
+
+  if (res.status === 204) return null;
+
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {}
+
+  if (!res.ok) {
+    const detail = data?.detail;
+    let message = "Qualcosa è andato storto";
+    if (typeof detail === "string") message = detail;
+    else if (res.status === 422) message = "Controlla i dati inseriti";
+    throw new ApiError(res.status, message);
+  }
+
+  return data;
+}
