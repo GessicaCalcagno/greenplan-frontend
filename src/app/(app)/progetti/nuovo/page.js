@@ -287,7 +287,7 @@ export default function NuovoProgettoPage() {
 
       {step === "zone" && (
         <>
-          <h1 className="text-2xl">In che zona d'Italia ti trovi?</h1>
+          <h1 className="text-2xl">In che zona d`Italia ti trovi?</h1>
           <Choices
             options={toOptions(CLIMATE_ZONES, CLIMATE_HINTS)}
             value={data.climate_zone}
