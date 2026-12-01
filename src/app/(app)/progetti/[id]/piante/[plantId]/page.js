@@ -18,6 +18,7 @@ import AddToProject from "@/components/plants/AddToProject";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import ArchetypeIcon from "@/components/plants/ArchetypeIcon";
 
 function Section({ title, children }) {
   if (!children) return null;
@@ -118,7 +119,10 @@ export default function SchedaPiantaPage() {
 
       <div className="flex flex-col gap-2">
         <div className="flex items-start justify-between gap-2">
-          <h1 className="text-2xl">{plant.common_name}</h1>
+          <div className="flex items-center gap-3">
+            <ArchetypeIcon archetype={plant.archetype} size={56} className="shrink-0" />
+            <h1 className="text-2xl">{plant.common_name}</h1>
+          </div>
           <Badge variant="secondary">{archetypeLabel(plant.archetype)}</Badge>
         </div>
         {plant.scientific_name && (
@@ -126,7 +130,7 @@ export default function SchedaPiantaPage() {
         )}
         {!plant.verified && (
           <p className="text-sm text-muted-foreground">
-            Dati da verificare: sono indicazioni di massima.
+            Luce, acqua e temperature sono indicazioni di massima.
           </p>
         )}
       </div>
@@ -200,6 +204,11 @@ export default function SchedaPiantaPage() {
             <Line label="Per cani e gatti" value={TOXICITY[tox.pets]} />
           )}
           <Line label="Per le persone" value={TOXICITY[tox.humans]} />
+          <p className="text-xs text-muted-foreground">
+            {plant.verified
+              ? "Tossicità per gli animali verificata su ASPCA."
+              : "Tossicità per gli animali non ancora verificata."}
+          </p>
           {sources.map((s, i) => (
             <a
               key={i}

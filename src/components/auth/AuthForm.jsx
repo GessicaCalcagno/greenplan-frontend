@@ -32,6 +32,12 @@ const TESTI = {
   },
 };
 
+const REGOLE_PASSWORD = [
+  { id: "lunghezza", testo: "Almeno 8 caratteri", ok: (p) => p.length >= 8 },
+  { id: "lettera", testo: "Almeno una lettera", ok: (p) => /[A-Za-zÀ-ÿ]/.test(p) },
+  { id: "numero", testo: "Almeno un numero", ok: (p) => /\d/.test(p) },
+];
+
 export default function AuthForm({ mode }) {
   const t = TESTI[mode];
   const router = useRouter();
@@ -42,6 +48,9 @@ export default function AuthForm({ mode }) {
   const [errore, setErrore] = useState("");
   const [invio, setInvio] = useState(false);
 
+  const passwordOk = REGOLE_PASSWORD.every((r) => r.ok(password));
+  const bloccato = invio || (mode === "register" && !passwordOk);
+
   useEffect(() => {
     if (!loading && user) router.replace("/");
   }, [loading, user, router]);
@@ -49,6 +58,10 @@ export default function AuthForm({ mode }) {
   async function onSubmit(e) {
     e.preventDefault();
     if (invio) return;
+    if (mode === "register" && !passwordOk) {
+      setErrore("La password non è abbastanza sicura: controlla i requisiti qui sotto");
+      return;
+    }
     setErrore("");
     setInvio(true);
     try {
@@ -91,13 +104,24 @@ export default function AuthForm({ mode }) {
             type="password"
             autoComplete={t.autocompleta}
             required
-            minLength={mode === "register" ? 8 : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="h-12"
           />
           {mode === "register" && (
-            <p className="text-sm text-muted-foreground">Almeno 8 caratteri.</p>
+            <ul className="flex flex-col gap-1 text-sm" aria-live="polite">
+              {REGOLE_PASSWORD.map((r) => {
+                const ok = r.ok(password);
+                return (
+                  <li
+                    key={r.id}
+                    className={ok ? "font-semibold text-primary" : "text-muted-foreground"}
+                  >
+                    {ok ? "✓" : "○"} {r.testo}
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
 
@@ -107,7 +131,7 @@ export default function AuthForm({ mode }) {
           </p>
         )}
 
-        <Button type="submit" disabled={invio} className="h-12 text-base font-bold">
+        <Button type="submit" disabled={bloccato} className="h-12 text-base font-bold">
           {invio ? t.attesa : t.bottone}
         </Button>
       </form>

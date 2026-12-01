@@ -23,6 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import ArchetypeIcon from "@/components/plants/ArchetypeIcon";
 
 export default function EsemplarePage() {
   const { id, ppId } = useParams();
@@ -235,7 +236,7 @@ export default function EsemplarePage() {
       </Link>
 
       <div className="flex items-center gap-3">
-        <Flori size={64} />
+        <ArchetypeIcon archetype={plant.archetype} size={64} />
         <div className="text-left">
           <h1 className="text-2xl">{displayName}</h1>
           <p className="text-sm text-muted-foreground">

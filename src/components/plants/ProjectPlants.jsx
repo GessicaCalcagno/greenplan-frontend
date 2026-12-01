@@ -5,6 +5,7 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { COMPAT } from "@/lib/plants";
 import FloriBuddy from "@/components/flori/FloriBuddy";
+import ArchetypeIcon from "@/components/plants/ArchetypeIcon";
 
 function PlantRow({ item, projectId }) {
   const plant = item.plant;
@@ -14,25 +15,28 @@ function PlantRow({ item, projectId }) {
   return (
     <Link
       href={`/progetti/${projectId}/esemplari/${item.id}`}
-      className="block rounded-2xl border-2 border-border bg-card px-4 py-3 text-left transition-colors hover:bg-muted"
+      className="flex items-center gap-3 rounded-2xl border-2 border-border bg-card px-3 py-3 text-left transition-colors hover:bg-muted"
     >
-      <p className="font-semibold">{item.nickname || plant.common_name}</p>
-      {item.nickname && (
-        <p className="text-sm text-muted-foreground">{plant.common_name}</p>
-      )}
-      <div className="mt-1 flex flex-wrap items-center gap-2">
-        {compat && (
-          <span
-            className={`rounded-full px-2 py-0.5 text-xs font-semibold ${compat.className}`}
-          >
-            {compat.label}
-          </span>
+      <ArchetypeIcon archetype={plant.archetype} size={52} className="shrink-0" />
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold">{item.nickname || plant.common_name}</p>
+        {item.nickname && (
+          <p className="text-sm text-muted-foreground">{plant.common_name}</p>
         )}
-        {warning && (
-          <span className="text-xs font-semibold text-destructive">
-            ⚠ {warning.message}
-          </span>
-        )}
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          {compat && (
+            <span
+              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${compat.className}`}
+            >
+              {compat.label}
+            </span>
+          )}
+          {warning && (
+            <span className="text-xs font-semibold text-destructive">
+              ⚠ {warning.message}
+            </span>
+          )}
+        </div>
       </div>
     </Link>
   );

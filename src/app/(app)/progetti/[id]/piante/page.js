@@ -9,6 +9,7 @@ import Flori from "@/components/flori/Flori";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import ArchetypeIcon from "@/components/plants/ArchetypeIcon";
 
 function PlantCard({ plant, projectId }) {
     const compat = COMPAT[plant.compatibility?.level];
@@ -22,7 +23,10 @@ function PlantCard({ plant, projectId }) {
             <Card className="transition-shadow hover:shadow-md">
                 <CardContent className="flex flex-col gap-2 text-left">
                     <div className="flex items-start justify-between gap-2">
-                        <h2 className="text-lg">{plant.common_name}</h2>
+                        <div className="flex items-center gap-3">
+                            <ArchetypeIcon archetype={plant.archetype} size={48} className="shrink-0" />
+                            <h2 className="text-lg">{plant.common_name}</h2>
+                        </div>
                         <Badge variant="secondary">{archetypeLabel(plant.archetype)}</Badge>
                     </div>
 
@@ -48,9 +52,11 @@ function PlantCard({ plant, projectId }) {
                         </p>
                     ))}
 
-                    {!plant.verified && (
-                        <p className="text-xs text-muted-foreground">Dati da verificare</p>
-                    )}
+                    <p className="text-xs text-muted-foreground">
+                        {plant.verified
+                            ? "Tossicità verificata (ASPCA)"
+                            : "Tossicità non verificata"}
+                    </p>
                 </CardContent>
             </Card>
         </Link>
@@ -118,11 +124,10 @@ export default function CercaPiantePage() {
                         key={value}
                         type="button"
                         onClick={() => setArchetype(value)}
-                        className={`rounded-full border-2 px-3 py-1 text-sm ${
-                            archetype === value
-                                ? "border-primary bg-secondary font-semibold"
-                                : "border-border bg-card"
-                        }`}
+                        className={`rounded-full border-2 px-3 py-1 text-sm ${archetype === value
+                            ? "border-primary bg-secondary font-semibold"
+                            : "border-border bg-card"
+                            }`}
                     >
                         {label}
                     </button>
