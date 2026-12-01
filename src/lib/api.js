@@ -55,10 +55,15 @@ export async function api(path, { method = "GET", body, auth = true } = {}) {
   } catch {}
 
   if (!res.ok) {
+    if (res.status === 401 && auth) {
+      clearToken();
+      window.dispatchEvent(new Event("greenplan:unauthorized"));
+    }
     const detail = data?.detail;
     let message = "Qualcosa è andato storto";
     if (typeof detail === "string") message = detail;
     else if (res.status === 422) message = "Controlla i dati inseriti";
+    else if (res.status === 503) message = "Il servizio non è disponibile, riprova tra poco";
     throw new ApiError(res.status, message);
   }
 
