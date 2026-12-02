@@ -62,8 +62,14 @@ export async function api(path, { method = "GET", body, auth = true } = {}) {
     const detail = data?.detail;
     let message = "Qualcosa è andato storto";
     if (typeof detail === "string") message = detail;
-    else if (res.status === 422) message = "Controlla i dati inseriti";
-    else if (res.status === 503) message = "Il servizio non è disponibile, riprova tra poco";
+    else if (res.status === 422) {
+      // Se il backend spiega il problema (es. password o email non valide) lo mostriamo.
+      const msg = Array.isArray(detail) ? detail[0]?.msg : null;
+      message =
+        typeof msg === "string" && msg.startsWith("Value error, ")
+          ? msg.slice("Value error, ".length)
+          : "Controlla i dati inseriti";
+    } else if (res.status === 503) message = "Il servizio non è disponibile, riprova tra poco";
     throw new ApiError(res.status, message);
   }
 

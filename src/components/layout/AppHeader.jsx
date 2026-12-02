@@ -31,6 +31,21 @@ function Chevron({ open }) {
   );
 }
 
+function AccountIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+      <circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M3.5 16.5c.8-3 3.3-4.5 6.5-4.5s5.7 1.5 6.5 4.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function LogoutIcon() {
   return (
     <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
@@ -108,6 +123,15 @@ export default function AppHeader() {
                   {user?.email}
                 </p>
               </div>
+              <Link
+                href="/account"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="flex w-full items-center gap-2 px-4 py-3 text-left font-semibold transition-colors hover:bg-muted"
+              >
+                <AccountIcon />
+                Il mio account
+              </Link>
               <button
                 type="button"
                 role="menuitem"
@@ -115,7 +139,7 @@ export default function AppHeader() {
                   setOpen(false);
                   logout();
                 }}
-                className="flex w-full items-center gap-2 px-4 py-3 text-left font-semibold transition-colors hover:bg-muted"
+                className="flex w-full items-center gap-2 border-t border-border px-4 py-3 text-left font-semibold transition-colors hover:bg-muted"
               >
                 <LogoutIcon />
                 Esci

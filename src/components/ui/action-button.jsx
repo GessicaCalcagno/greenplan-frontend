@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 const TONES = {
   danger: "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-300",
   save: "bg-green-600 text-white hover:bg-green-700 focus-visible:ring-green-300",
-  edit: "bg-[#ff8fab] text-[#4a3b36] hover:bg-[#ff7a9b] focus-visible:ring-pink-300",
+  edit: "bg-[#ff8fab] text-white hover:bg-[#ff7a9b] focus-visible:ring-pink-300",
   soft: "bg-secondary text-primary hover:bg-secondary/70",
 };
 
