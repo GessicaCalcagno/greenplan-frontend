@@ -12,6 +12,8 @@ import {
   formatDateTime,
 } from "@/lib/care";
 import Flori from "@/components/flori/Flori";
+import ArchetypeIcon from "@/components/plants/ArchetypeIcon";
+import { ActionButton } from "@/components/ui/action-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -23,7 +25,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import ArchetypeIcon from "@/components/plants/ArchetypeIcon";
 
 export default function EsemplarePage() {
   const { id, ppId } = useParams();
@@ -246,11 +247,11 @@ export default function EsemplarePage() {
         </div>
       </div>
 
-      <Button variant="outline" asChild>
+      <ActionButton tone="soft" asChild>
         <Link href={`/progetti/${id}/piante/${item.plant_id}`}>
           Vedi la scheda della pianta
         </Link>
-      </Button>
+      </ActionButton>
 
       {!owned && (
         <Card>
@@ -259,9 +260,9 @@ export default function EsemplarePage() {
               Questa pianta è nella lista dei desideri: il diario e i promemoria
               sono per le piante che hai già.
             </p>
-            <Button onClick={markOwned} disabled={busy}>
+            <ActionButton tone="edit" onClick={markOwned} disabled={busy}>
               Ora ce l`ho!
-            </Button>
+            </ActionButton>
           </CardContent>
         </Card>
       )}
@@ -289,8 +290,8 @@ export default function EsemplarePage() {
               )}
 
               {!showInterval && (
-                <Button
-                  variant="outline"
+                <ActionButton
+                  tone="edit"
                   onClick={() => {
                     setDays(
                       item.watering_interval_days
@@ -304,7 +305,7 @@ export default function EsemplarePage() {
                   {item.watering_interval_days
                     ? "Cambia intervallo"
                     : "Imposta promemoria"}
-                </Button>
+                </ActionButton>
               )}
 
               {showInterval && (
@@ -327,9 +328,13 @@ export default function EsemplarePage() {
                     </p>
                   )}
                   <div className="flex flex-wrap gap-2">
-                    <Button onClick={() => saveInterval(days)} disabled={busy}>
+                    <ActionButton
+                      tone="save"
+                      onClick={() => saveInterval(days)}
+                      disabled={busy}
+                    >
                       Imposta
-                    </Button>
+                    </ActionButton>
                     <Button
                       variant="ghost"
                       onClick={() => setShowInterval(false)}
@@ -338,13 +343,13 @@ export default function EsemplarePage() {
                       Non ora
                     </Button>
                     {item.watering_interval_days && (
-                      <Button
-                        variant="ghost"
+                      <ActionButton
+                        tone="danger"
                         onClick={() => saveInterval(null)}
                         disabled={busy}
                       >
                         Togli promemoria
-                      </Button>
+                      </ActionButton>
                     )}
                   </div>
                 </div>
@@ -371,9 +376,9 @@ export default function EsemplarePage() {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
               />
-              <Button variant="outline" onClick={logActivity} disabled={busy}>
+              <ActionButton tone="edit" onClick={logActivity} disabled={busy}>
                 Registra
-              </Button>
+              </ActionButton>
             </CardContent>
           </Card>
 
@@ -403,7 +408,7 @@ export default function EsemplarePage() {
                       <button
                         type="button"
                         onClick={() => removeEvent(ev.id)}
-                        className="text-sm text-muted-foreground underline"
+                        className="text-sm font-semibold text-red-600 underline hover:text-red-700"
                       >
                         Elimina
                       </button>
@@ -425,19 +430,19 @@ export default function EsemplarePage() {
             value={nick}
             onChange={(e) => setNick(e.target.value)}
           />
-          <Button variant="outline" onClick={saveNickname} disabled={busy}>
+          <ActionButton tone="save" onClick={saveNickname} disabled={busy}>
             Salva nome
-          </Button>
+          </ActionButton>
         </CardContent>
       </Card>
 
-      <Button
-        variant="outline"
+      <ActionButton
+        tone="danger"
         onClick={() => setConfirmOpen(true)}
         disabled={busy}
       >
         Rimuovi dal progetto
-      </Button>
+      </ActionButton>
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent>
@@ -456,9 +461,9 @@ export default function EsemplarePage() {
             >
               Annulla
             </Button>
-            <Button onClick={removePlant} disabled={busy}>
+            <ActionButton tone="danger" onClick={removePlant} disabled={busy}>
               {busy ? "Rimuovo..." : "Sì, rimuovi"}
-            </Button>
+            </ActionButton>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
-import { Button } from "@/components/ui/button";
+import { ActionButton } from "@/components/ui/action-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
@@ -73,9 +73,9 @@ export default function AddToProject({ projectId, plantId }) {
           </p>
         )}
 
-        <Button onClick={add} disabled={saving}>
+        <ActionButton tone="save" onClick={add} disabled={saving}>
           {saving ? "Aggiungo..." : "Aggiungi"}
-        </Button>
+        </ActionButton>
       </CardContent>
     </Card>
   );

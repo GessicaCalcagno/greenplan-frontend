@@ -16,6 +16,7 @@ import {
   SUNLIGHT_OUTDOOR,
   WIND,
 } from "@/lib/labels";
+import { ActionButton } from "@/components/ui/action-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -255,9 +256,13 @@ export default function ModificaProgettoPage() {
         </p>
       )}
 
-      <Button type="submit" disabled={saving || form.name.trim() === ""}>
+      <ActionButton
+        tone="save"
+        type="submit"
+        disabled={saving || form.name.trim() === ""}
+      >
         {saving ? "Salvo..." : "Salva modifiche"}
-      </Button>
+      </ActionButton>
     </form>
   );
 }

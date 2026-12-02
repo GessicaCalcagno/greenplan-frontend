@@ -20,6 +20,7 @@ import {
 import Flori from "@/components/flori/Flori";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ActionButton } from "@/components/ui/action-button";
 
 function Choices({ options, value, onChoose }) {
   return (
@@ -29,11 +30,10 @@ function Choices({ options, value, onChoose }) {
           key={o.value}
           type="button"
           onClick={() => onChoose(o.value)}
-          className={`rounded-2xl border-2 px-4 py-3 text-left transition-colors ${
-            value === o.value
-              ? "border-primary bg-secondary"
-              : "border-border bg-card hover:bg-muted"
-          }`}
+          className={`rounded-2xl border-2 px-4 py-3 text-left transition-colors ${value === o.value
+            ? "border-primary bg-secondary"
+            : "border-border bg-card hover:bg-muted"
+            }`}
         >
           <span className="block font-semibold">{o.label}</span>
           {o.hint && (
@@ -320,9 +320,9 @@ export default function NuovoProgettoPage() {
       )}
 
       {isLast && (
-        <Button className="w-full" onClick={submit} disabled={saving}>
+        <ActionButton tone="save" className="w-full" onClick={submit} disabled={saving}>
           {saving ? "Un attimo..." : "Crea progetto"}
-        </Button>
+        </ActionButton>
       )}
 
       <Button variant="ghost" onClick={back} disabled={saving}>

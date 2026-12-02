@@ -17,7 +17,7 @@ const STEPS = [
   {
     mood: "happy",
     title: "Cosa facciamo insieme",
-    text: "Mi racconti il tuo spazio (balcone, terrazzo, giardino o casa) e ti dico quali piante ci stanno bene, con i motivi.",
+    text: "Mi racconti il tuo spazio (balcone, terrazzo, giardino o casa) e ti dico quali piante ci stanno bene e come prendertene cura.",
   },
   {
     mood: "thirsty",

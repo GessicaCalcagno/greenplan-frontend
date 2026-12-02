@@ -8,6 +8,7 @@ import Flori from "@/components/flori/Flori";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { REGOLE_PASSWORD, passwordValida, robustezza } from "@/lib/password";
 
 const TESTI = {
   login: {
@@ -32,12 +33,6 @@ const TESTI = {
   },
 };
 
-const REGOLE_PASSWORD = [
-  { id: "lunghezza", testo: "Almeno 8 caratteri", ok: (p) => p.length >= 8 },
-  { id: "lettera", testo: "Almeno una lettera", ok: (p) => /[A-Za-zÀ-ÿ]/.test(p) },
-  { id: "numero", testo: "Almeno un numero", ok: (p) => /\d/.test(p) },
-];
-
 export default function AuthForm({ mode }) {
   const t = TESTI[mode];
   const router = useRouter();
@@ -45,10 +40,12 @@ export default function AuthForm({ mode }) {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [mostra, setMostra] = useState(false);
   const [errore, setErrore] = useState("");
   const [invio, setInvio] = useState(false);
 
-  const passwordOk = REGOLE_PASSWORD.every((r) => r.ok(password));
+  const passwordOk = passwordValida(password, email);
+  const forza = robustezza(password, email);
   const bloccato = invio || (mode === "register" && !passwordOk);
 
   useEffect(() => {
@@ -101,27 +98,52 @@ export default function AuthForm({ mode }) {
           <Label htmlFor="password">Password</Label>
           <Input
             id="password"
-            type="password"
+            type={mostra ? "text" : "password"}
             autoComplete={t.autocompleta}
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="h-12"
           />
+          <button
+            type="button"
+            onClick={() => setMostra((m) => !m)}
+            className="self-start text-sm font-semibold text-primary underline"
+          >
+            {mostra ? "Nascondi password" : "Mostra password"}
+          </button>
           {mode === "register" && (
-            <ul className="flex flex-col gap-1 text-sm" aria-live="polite">
-              {REGOLE_PASSWORD.map((r) => {
-                const ok = r.ok(password);
-                return (
-                  <li
-                    key={r.id}
-                    className={ok ? "font-semibold text-primary" : "text-muted-foreground"}
-                  >
-                    {ok ? "✓" : "○"} {r.testo}
-                  </li>
-                );
-              })}
-            </ul>
+            <>
+              <div className="flex gap-1" aria-hidden="true">
+                {[1, 2, 3, 4].map((n) => (
+                  <span
+                    key={n}
+                    className={`h-2 flex-1 rounded-full ${
+                      forza >= n
+                        ? forza <= 1
+                          ? "bg-red-500"
+                          : forza === 2
+                            ? "bg-amber-400"
+                            : "bg-primary"
+                        : "bg-muted"
+                    }`}
+                  />
+                ))}
+              </div>
+              <ul className="flex flex-col gap-1 text-sm" aria-live="polite">
+                {REGOLE_PASSWORD.map((r) => {
+                  const ok = r.ok(password, email);
+                  return (
+                    <li
+                      key={r.id}
+                      className={ok ? "font-semibold text-primary" : "text-muted-foreground"}
+                    >
+                      {ok ? "✓" : "○"} {r.testo}
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
           )}
         </div>
 

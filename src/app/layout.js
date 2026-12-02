@@ -2,6 +2,7 @@ import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import { Toaster } from "@/components/ui/sonner";
+import LeafBackground from "@/components/layout/LeafBackground";
 
 const fredoka = Fredoka({
   variable: "--font-fredoka",
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
       className={`${fredoka.variable} ${nunito.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <LeafBackground />
         <AuthProvider>{children}</AuthProvider>
         <Toaster position="top-center" />
       </body>

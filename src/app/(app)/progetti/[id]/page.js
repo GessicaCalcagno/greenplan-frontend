@@ -17,6 +17,7 @@ import {
 } from "@/lib/labels";
 import Flori from "@/components/flori/Flori";
 import ProjectPlants from "@/components/plants/ProjectPlants";
+import { ActionButton } from "@/components/ui/action-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -148,17 +149,17 @@ export default function ProgettoPage() {
                 </CardContent>
             </Card>
 
-            <Button asChild variant="outline">
+            <ActionButton tone="edit" asChild>
                 <Link href={`/progetti/${id}/modifica`}>Modifica progetto</Link>
-            </Button>
+            </ActionButton>
 
-            <Button
-                variant="outline"
+            <ActionButton
+                tone="danger"
                 onClick={() => setConfirmOpen(true)}
                 disabled={deleting}
             >
                 Elimina progetto
-            </Button>
+            </ActionButton>
 
             <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
                 <DialogContent>
@@ -177,9 +178,13 @@ export default function ProgettoPage() {
                         >
                             Annulla
                         </Button>
-                        <Button onClick={remove} disabled={deleting}>
+                        <ActionButton
+                            tone="danger"
+                            onClick={remove}
+                            disabled={deleting}
+                        >
                             {deleting ? "Elimino..." : "Sì, elimina"}
-                        </Button>
+                        </ActionButton>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
