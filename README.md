@@ -132,7 +132,7 @@ docs/img/               immagini di questo README
 
 ## 💚 Licenza
 
-MIT © 2026 Gessica Calcagno. Progetto del corso **arkemis**.
+MIT © 2026 Gessica Calcagno. Progetto per il corso **arkemis**.
 
 <div align="center">
 
