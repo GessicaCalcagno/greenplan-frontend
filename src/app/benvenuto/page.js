@@ -12,7 +12,7 @@ const STEPS = [
   {
     mood: "happy",
     title: "Ciao, sono Florì!",
-    text: "Sarò la tua compagna di giardino. Anche se finora le piante ti sono sempre morte, qui si cambia: ci penso io!",
+    text: "Sarò la tua guida! Anche se finora le piante ti sono sempre morte, qui si cambia: ci penso io!",
   },
   {
     mood: "happy",
